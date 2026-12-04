@@ -6,6 +6,7 @@ This project is an open-source tool developed in Python for extracting product i
 ## Features
 - Full search support
 - Extracts detailed product information from American Airlines
+- Flight status by flight number and date
 - Implemented in Python just because it's popular
 - Easy to integrate with existing Python projects
 
@@ -48,6 +49,20 @@ f2 = open("./flights.json", "w")
 f2.write(json.dumps(flights))
 f2.close()
 ```
+
+## Flight status
+
+```Python
+import pyaair
+
+status = pyaair.flight_status(
+    flight_number="AA100",
+    flight_date="2026-12-04",
+)
+print(status)
+```
+
+You can also pass a `date`/`datetime` object and an optional proxy URL.
 
 ## Usage combine
 ```Python

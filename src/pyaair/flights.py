@@ -1,4 +1,4 @@
-import requests
+from curl_cffi import requests
 
 def flights(locale:str, originAirport:str, destinationAirport:str, departDate:str, returnDate:str, passengers: int, proxy_url:str):
     headers = {
@@ -7,7 +7,7 @@ def flights(locale:str, originAirport:str, destinationAirport:str, departDate:st
         "Content-Type": "application/json",
         "Cache-Control": "no-cache",
         "Pragma": "no-cache",
-        "Sec-Ch-Ua": '"Not_A Brand";v="8", "Chromium";v="120", "Google Chrome";v="120"',
+        "Sec-Ch-Ua": '"Chromium";v="152", "Google Chrome";v="152", "Not?A_Brand";v="99"',
         "Sec-Ch-Ua-Mobile": "?0",
         "Sec-Ch-Ua-Platform": '"Windows"',
         "Sec-Fetch-Dest": "document",
@@ -15,7 +15,7 @@ def flights(locale:str, originAirport:str, destinationAirport:str, departDate:st
         "Sec-Fetch-Site": "none",
         "Sec-Fetch-User": "?1",
         "Upgrade-Insecure-Requests": "1",
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"
     }
     inputData ={
         "metadata":{
@@ -40,6 +40,14 @@ def flights(locale:str, originAirport:str, destinationAirport:str, departDate:st
         "version":""
     }
     proxies = {"http": proxy_url, "https": proxy_url} if proxy_url else None
-    response = requests.post("https://www.aa.com/booking/api/search/itinerary", json = inputData, headers=headers, proxies=proxies)
+    response = requests.post(
+        "https://www.aa.com/booking/api/search/itinerary",
+        json=inputData,
+        headers=headers,
+        proxies=proxies,
+        impersonate="chrome",
+        timeout=60,
+    )
+    response.raise_for_status()
     data = response.json()
     return data
